@@ -135,6 +135,17 @@ def scene():
     circle(770, 122, 24, C("#ffd95e"))
     poly([(714, 206), (790, 140), (850, 206)], C("#7fae7a"))
     poly([(800, 206), (870, 150), (916, 206)], C("#5d8f66"))
+    # wall clock, both hands straight up: high noon, no numerals
+    circle(478, 140, 62, C("#8a5a33"))
+    circle(478, 140, 52, C("#fdf6e3"))
+    arc(478, 140, 52, 52, 0, math.pi * 2, 4, INK)
+    for ang in range(0, 360, 30):
+        t = math.radians(ang)
+        line(478 + 42 * math.cos(t), 140 + 42 * math.sin(t),
+             478 + 48 * math.cos(t), 140 + 48 * math.sin(t), 4, INK)
+    line(478, 140, 478, 102, 7, INK)   # minute hand up
+    line(478, 140, 486, 112, 9, C("#c65b4e"))  # hour hand a hair past noon
+    circle(478, 140, 7, INK)
     # ---- floor ----
     poly([(0, 430), (1024, 430), (1024, 1024), (0, 1024)], C("#b5793f"))
     for i, y in enumerate(range(455, 1030, 62)):
@@ -275,6 +286,12 @@ def draw_vacuum():
         t = math.radians(ang)
         line(bx + r0 * math.cos(t), by + r0 * math.sin(t),
              bx + r1 * math.cos(t), by + r1 * math.sin(t), 7, INK, 0.75)
+    # drive wheel peeking under the shell + vent slits on the band
+    ellipse(cx - 150, cy + 92, 34, 20, C("#222a33"))
+    ellipse(cx - 150, cy + 92, 16, 10, C("#5b6a7a"))
+    for i in range(4):
+        arc(cx - 196 + i * 6, cy + 30, 26, 44, math.pi * 0.55,
+            math.pi * 0.95, 4, C("#5b6a7a"))
     # dust kicked up behind
     for px, py, r in [(120, 800, 26), (88, 772, 18), (150, 828, 20)]:
         circle(px, py, r, C("#e8d3ac"), 0.8)
@@ -307,6 +324,12 @@ def draw_sock():
     poly([(692, 660), (796, 660), (800, 692), (693, 692)], C("#2e7d86"), 0.9)
     poly([(693, 700), (800, 700), (804, 726), (694, 726)], C("#c65b4e"), 0.9)
     outline_poly(pts, 7, INK)
+    # stitched seam across the toe cap and heel
+    for i in range(5):
+        t = i / 4
+        line(664 + 30 * t, 786 + 8 * t, 670 + 30 * t, 800 + 8 * t, 4,
+             C("#fdf6e3"))
+    arc(712, 806, 20, 34, math.pi * 0.6, math.pi * 1.5, 4, C("#b97a35"))
     # ribbing lines on cuff
     for x in range(712, 790, 16):
         line(x, 476, x, 596, 3, INK, 0.18)
