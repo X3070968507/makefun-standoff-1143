@@ -176,23 +176,31 @@ def scene():
     # ---- noon light shaft ----
     poly([(60, 60), (330, 60), (760, 965), (330, 965)], C("#fff0b8"), 0.20)
     poly([(150, 60), (300, 60), (700, 965), (470, 965)], C("#fff6cc"), 0.16)
+    # potted cactus by the sofa: desert prop in the living room
+    poly([(918, 520), (982, 520), (970, 585), (930, 585)], C("#b0563a"))
+    outline_poly([(918, 520), (982, 520), (970, 585), (930, 585)], 5, INK)
+    rrect(938, 428, 26, 96, 13, C("#4e8f5a"))
+    rrect(912, 462, 18, 44, 9, C("#4e8f5a"))
+    rrect(970, 450, 18, 52, 9, C("#4e8f5a"))
+    line(951, 440, 951, 512, 3, C("#3a6e44"))
+    circle(951, 424, 9, C("#e86a92"))
     # ---- long dramatic shadows ----
-    poly([(180, 800), (430, 800), (700, 955), (330, 955)], C("#5a2c1e"), 0.35)
-    poly([(700, 830), (800, 830), (965, 955), (790, 955)], C("#5a2c1e"), 0.35)
-    ellipse(315, 812, 225, 42, C("#4a2418"), 0.30)
-    ellipse(752, 845, 105, 26, C("#4a2418"), 0.30)
+    poly([(180, 800), (430, 800), (720, 960), (320, 960)], C("#5a2c1e"), 0.45)
+    poly([(700, 830), (800, 830), (975, 960), (780, 960)], C("#5a2c1e"), 0.45)
+    ellipse(315, 812, 225, 42, C("#4a2418"), 0.38)
+    ellipse(752, 845, 105, 26, C("#4a2418"), 0.38)
 
     draw_vacuum()
     draw_sock()
     draw_dust()
 
-    # tension glint midway between the rivals' eyes
-    gx, gy = 540, 600
+    # tension glint on the sight-line between the rivals' eyes
+    gx, gy = 568, 688
     for ang in (0, 45, 90, 135):
         t = math.radians(ang)
-        line(gx - 34 * math.cos(t), gy - 34 * math.sin(t),
-             gx + 34 * math.cos(t), gy + 34 * math.sin(t), 7, C("#fff3b0"))
-    circle(gx, gy, 10, C("#ffffff"))
+        line(gx - 27 * math.cos(t), gy - 27 * math.sin(t),
+             gx + 27 * math.cos(t), gy + 27 * math.sin(t), 6, C("#fff3b0"))
+    circle(gx, gy, 8, C("#ffffff"))
 
 
 def draw_vacuum():
@@ -242,16 +250,26 @@ def draw_vacuum():
     for i in range(6):
         line(cx + 72 + i * 14, cy + 68, cx + 72 + i * 14, cy + 86, 4,
              C("#e8edf2"))
+    # sheriff star badge pinned on the top plate
+    sx, sy = cx - 108, cy - 18
+    star = []
+    for i in range(10):
+        t = -math.pi / 2 + i * math.pi / 5
+        r = 30 if i % 2 == 0 else 13
+        star.append((sx + r * math.cos(t), sy + r * 0.62 * math.sin(t)))
+    poly(star, C("#f2c14e"))
+    outline_poly(star, 4, INK)
+    circle(sx, sy, 6, C("#c98f2b"))
     # side brush: bristles splayed like a gunslinger's hovering hand
-    bx, by = cx + 205, cy + 78
-    circle(bx, by, 17, C("#c65b4e"))
-    arc(bx, by, 17, 17, 0, math.pi * 2, 5, INK)
-    for ang, ln in [(-58, 62), (-30, 74), (-4, 80), (24, 72), (50, 58)]:
+    bx, by = cx + 212, cy + 66
+    circle(bx, by, 19, C("#c65b4e"))
+    arc(bx, by, 19, 19, 0, math.pi * 2, 5, INK)
+    for ang, ln in [(-62, 70), (-34, 86), (-6, 94), (22, 84), (50, 66)]:
         t = math.radians(ang)
         ex2, ey2 = bx + ln * math.cos(t), by + ln * math.sin(t)
-        line(bx, by, ex2, ey2, 9, C("#f2c14e"))
-        line(bx, by, ex2, ey2, 4, C("#c98f2b"))
-        circle(ex2, ey2, 6, C("#f7d774"))
+        line(bx, by, ex2, ey2, 11, C("#f2c14e"))
+        line(bx, by, ex2, ey2, 5, C("#c98f2b"))
+        circle(ex2, ey2, 7, C("#f7d774"))
     # motion ticks by the brush (fingers twitching)
     for ang, r0, r1 in [(-42, 92, 116), (-14, 98, 124), (14, 94, 118)]:
         t = math.radians(ang)
@@ -318,8 +336,8 @@ def draw_sock():
 
 
 def draw_dust():
-    # lint tumbleweed rolling between them
-    tx, ty = 545, 815
+    # lint tumbleweed rolling between them, clear of the brush
+    tx, ty = 560, 878
     for r, a0 in [(46, 0.3), (36, 1.2), (26, 2.1), (16, 0.8)]:
         arc(tx, ty, r, r * 0.92, a0, a0 + math.pi * 1.55, 6, C("#b08954"))
     for ang in (20, 80, 140, 200, 265, 325):
@@ -328,8 +346,8 @@ def draw_dust():
              C("#c9a86f"))
     circle(tx, ty, 8, C("#8a6a3d"))
     # dust puffs trailing it
-    for px, py, r in [(472, 838, 20), (438, 852, 14), (612, 842, 16),
-                      (640, 856, 11)]:
+    for px, py, r in [(482, 898, 20), (446, 910, 14), (632, 900, 16),
+                      (660, 912, 11)]:
         circle(px, py, r, C("#e8d3ac"), 0.85)
         arc(px, py, r, r, 0, math.pi * 2, 4, C("#c9a86f"), 0.85)
     # floating dust motes in the light shaft
